@@ -4,21 +4,21 @@
 
 **F**ailure **A**nd **R**epair simulation **O**ptimization **F**r**A**mework
 
-A Python framework for Monte Carlo simulation of repairable systems, with focus on reliability analysis. farofa enables modeling devices subject to failure and repair processes using common lifetime distributions, including imperfect repair models such as the Generalized Renewal Process (GRP).
+A Python framework for Monte Carlo simulation of repairable systems, with focus on reliability analysis. farofa models devices subject to failure and repair processes with common lifetime distributions, including imperfect repair models such as the Generalized Renewal Process (GRP).
 
 > **Status:** Early development (pre-release). The API is unstable and subject to change.
 
 ## Features
 
-- **Single-device failure-repair simulation** with configurable failure and repair time distributions
-- **Fleet simulation** with `n` identical devices sharing `k` maintenance teams (FIFO queue)
-- **Lifetime distributions:** Exponential, Weibull (perfect repair), Weibull with minimal repair, Weibull GRP (Kijima Type I and Type II), Lognormal, Normal, Gamma
-- **Custom user-defined distributions** via callable factories
-- **Monte Carlo replication** for statistical analysis (failures, availability, MTTF, MTTR, utilization, queue/wait metrics)
-- **Reproducible by construction:** `simulate(seed=...)` gives bit-for-bit repeatable runs (same environment), with provably independent per-device PCG64 streams via `numpy.random.SeedSequence`
-- **Vectorized random variate generation** (buffered batch draws through NumPy's PCG64 generator)
-- **Parameter estimation from failure records:** power-law NHPP (Crow-AMSAA), Weibull GRP (Kijima I/II) by maximum likelihood, and the Laplace trend test, with fits that plug straight into a simulation
-- **Graphical interface** (`farofa gui`): build a model, run it and explore the results in the browser without writing code; works offline, in Portuguese or English
+- Single-device failure-repair simulation with configurable failure and repair time distributions
+- Fleet simulation with `n` identical devices sharing `k` maintenance teams (FIFO queue)
+- Lifetime distributions: Exponential, Weibull (perfect repair), Weibull with minimal repair, Weibull GRP (Kijima Type I and Type II), Lognormal, Normal, Gamma
+- Custom user-defined distributions via callable factories
+- Monte Carlo replication for statistical analysis (failures, availability, MTTF, MTTR, utilization, queue/wait metrics)
+- Reproducible runs: `simulate(seed=...)` gives bit-for-bit repeatable runs (same environment), with provably independent per-device PCG64 streams via `numpy.random.SeedSequence`
+- Vectorized random variate generation (buffered batch draws through NumPy's PCG64 generator)
+- Parameter estimation from failure records: power-law NHPP (Crow-AMSAA), Weibull GRP (Kijima I/II) by maximum likelihood, and the Laplace trend test, with fits that plug straight into a simulation
+- Graphical interface (`farofa gui`): build a model, run it and explore the results in the browser without writing code; works offline, in Portuguese or English
 
 ## Installation
 
@@ -124,7 +124,7 @@ print(result)
 ### Reproducible runs
 
 Pass `seed=` to `simulate()` to make a run bit-for-bit reproducible (in the
-same environment). Each sampler — and each device in a fleet — draws from its
+same environment). Each sampler, and each device in a fleet, draws from its
 own independent PCG64 stream spawned from the seed, so the random sequence a
 device consumes never depends on fleet size (full trajectories are also
 identical across fleet sizes when there is no repair queueing, i.e.
@@ -205,8 +205,8 @@ which shows no trend).
 
 ### Event trace and timelines
 
-`simulate(..., trace=k)` records the events of the first `k` replications — `FAILURE`,
-`REPAIR_START` (a team takes the device, possibly after queueing) and `REPAIR_DONE` — in
+`simulate(..., trace=k)` records the events of the first `k` replications (`FAILURE`,
+`REPAIR_START` when a team takes the device, possibly after queueing, and `REPAIR_DONE`) in
 `result.event_log`, a structured array with columns `rep, entity, event, time`. Recording
 draws no random numbers, so every metric is identical with or without it.
 
@@ -241,7 +241,7 @@ random numbers and changes no result.
 farofa is being developed incrementally. Below is the planned scope for each milestone.
 The versioned current-state plan is [docs/DEVELOPMENT_PLAN.md](https://github.com/jmateusms/farofa/blob/main/docs/DEVELOPMENT_PLAN.md).
 
-### v0 — Single device simulation
+### v0: Single device simulation
 
 Core simulation engine for a single repairable device.
 
@@ -256,7 +256,7 @@ Core simulation engine for a single repairable device.
 - [x] Unit tests
 - [x] CI: pytest on supported Python versions
 
-### v1 — Queueing systems (current)
+### v1: Queueing systems (current)
 
 Multiple devices sharing repair resources (maintenance teams).
 
@@ -265,7 +265,7 @@ Multiple devices sharing repair resources (maintenance teams).
 - [ ] Additional queue disciplines (priority-based, custom)
 - [ ] Support for custom queue models
 
-### v2 — Heterogeneous systems
+### v2: Heterogeneous systems
 
 Different device types in the same system.
 
@@ -274,7 +274,7 @@ Different device types in the same system.
 - [ ] System-level metrics (e.g., system availability with redundancy)
 - [ ] Expanded set of output metrics
 
-### v3 — Optimization
+### v3: Optimization
 
 Find optimal maintenance policies and system configurations.
 
@@ -283,7 +283,7 @@ Find optimal maintenance policies and system configurations.
 - [ ] Support for custom objective functions
 - [ ] Integration with scipy.optimize or similar
 
-### v4 — GUI
+### v4: GUI
 
 Graphical interface for building and running simulations without code.
 
@@ -294,7 +294,7 @@ Graphical interface for building and running simulations without code.
 - [x] Portuguese and English
 - [ ] Views for heterogeneous systems and optimization (following v2 and v3)
 
-### v5 — Parameter estimation
+### v5: Parameter estimation
 
 Estimate distribution parameters from observed failure/repair data.
 
@@ -305,7 +305,7 @@ Estimate distribution parameters from observed failure/repair data.
 
 ## Background
 
-farofa is inspired by research in reliability engineering, particularly repairable systems modeling with imperfect repair and queueing-based maintenance optimization. Key references:
+farofa is inspired by research in reliability engineering, particularly repairable systems modeling with imperfect repair and queueing-based maintenance optimization. References:
 
 - Moura, M. C. et al. (2017). Analysis of extended warranties for medical equipment: A Stackelberg game model using priority queues. *Reliability Engineering & System Safety*, 168, 338–354. [DOI](https://doi.org/10.1016/j.ress.2017.05.040)
 - Santana, J. M. et al. (2018). Extended warranty of medical equipment subject to imperfect repairs. *Eksploatacja I Niezawodnosc*, 20(4), 567–578. [DOI](https://doi.org/10.17531/ein.2018.4.8)
@@ -319,4 +319,4 @@ If you use farofa in academic work, please cite it: GitHub's **Cite this reposit
 
 ## License
 
-BSD 3-Clause — see [LICENSE](https://github.com/jmateusms/farofa/blob/main/LICENSE). Versions up to 0.2.0 were released under the GNU General Public License v3.
+BSD 3-Clause; see [LICENSE](https://github.com/jmateusms/farofa/blob/main/LICENSE). Versions up to 0.2.0 were released under the GNU General Public License v3.
