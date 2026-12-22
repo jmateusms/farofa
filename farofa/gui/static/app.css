@@ -46,8 +46,12 @@ input, select, textarea {
 }
 textarea { font-family: var(--mono); font-size: 12.5px; resize: vertical; line-height: 1.45; }
 input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--wine-ui); background: #6D2E460A; }
-.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--surface); }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
 .seg button { border: 0; border-radius: 0; min-height: 30px; }
+/* the end buttons round themselves: overflow: hidden on .seg would clip the focus ring */
+.seg button:first-child { border-radius: 5px 0 0 5px; }
+.seg button:last-child { border-radius: 0 5px 5px 0; }
+.seg button:focus-visible { position: relative; z-index: 1; }
 .seg button + button { border-left: 1px solid var(--rule); }
 .seg button[aria-checked="true"], .seg button[aria-pressed="true"], .seg button.on { background: var(--accent); color: #fff; }
 .seg.full { display: flex; }
