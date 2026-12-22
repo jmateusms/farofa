@@ -12,11 +12,14 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 body { font: 14px/1.5 var(--font); color: var(--ink); background: var(--paper); font-variant-numeric: tabular-nums; }
 [hidden] { display: none !important; }
 h2 { font-size: 16px; margin: 0; letter-spacing: -0.01em; }
 h3 { font-size: 14px; margin: 0; font-weight: 650; }
 p { margin: 0; }
+h2, h3, .empty b { text-wrap: balance; }
+p, .hint, .note, .cap, .banner { text-wrap: pretty; }
 a { color: var(--accent); }
 .muted { color: var(--muted-ink); }
 .skip { position: absolute; left: -999px; }
