@@ -296,8 +296,8 @@ export function renderTimeline() {
     h("button", { type: "button", class: "small", "aria-label": t("tl.next"), title: t("tl.next"), onclick: () => pick(TL.rep + 1) }, "›"),
     h("span", { class: "muted", text: t("tl.of", { k: fmtInt(r.traces.length) }) }),
     h("span", { class: "grow" }),
-    h("button", { type: "button", class: "small", onclick: () => zoomBy(0.5), title: t("tl.zoomin") }, "+"),
-    h("button", { type: "button", class: "small", onclick: () => zoomBy(2), title: t("tl.zoomout") }, "−"),
+    h("button", { type: "button", class: "small", onclick: () => zoomBy(0.5), "aria-label": t("tl.zoomin"), title: t("tl.zoomin") }, "+"),
+    h("button", { type: "button", class: "small", onclick: () => zoomBy(2), "aria-label": t("tl.zoomout"), title: t("tl.zoomout") }, "−"),
     h("button", { type: "button", class: "small", onclick: () => setWindow(0, TL.data.T), text: t("tl.all") }));
   P.append(h("div", { class: "headline" }, h("h2", { text: t("tl.title") }), h("span", { class: "meta", text: t("tl.meta", { k: r.traces.length }) })));
   if (S.runVer !== S.modelVer) P.append(h("div", { class: "banner warn", text: t("stale.run") }));
