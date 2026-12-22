@@ -210,10 +210,18 @@ pre.code { font-family: var(--mono); font-size: 12.5px; line-height: 1.5; backgr
   .view { grid-template-columns: minmax(0, 1fr); height: auto; }
   .side { border-right: 0; border-bottom: 1px solid var(--rule); overflow: visible; }
   .results { overflow: visible; padding: 0 12px 24px; }
+  /* the tab strip scrolls instead of widening the page, with the focus ring inside so the strip does not clip it */
+  .tabs { overflow-x: auto; scrollbar-width: thin; }
+  .tabs button:focus-visible { outline-offset: -2px; }
   .topbar { gap: 8px; }
   .brand small, .version { display: none; }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .chart.span2 { grid-column: auto; }
+}
+@media (max-width: 480px) {
+  /* room for both views and the language switch on a phone: the logo stays, the word goes */
+  .brand b { display: none; }
+  .views button { padding: 0 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
