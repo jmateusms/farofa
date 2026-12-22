@@ -58,7 +58,7 @@ const D = {
   "model.mean": ["Média ≈ {v}.", "Mean ≈ {v}."],
   "model.mean.first": ["Média até a 1ª falha ≈ {v}.", "Mean time to the first failure ≈ {v}."],
 
-  "preset.custom": ["— personalizado —", "— custom —"],
+  "preset.custom": ["(personalizado)", "(custom)"],
   "preset.single": ["Um equipamento, tempos exponenciais", "One device, exponential times"],
   "preset.fleet": ["Frota com fila (tempos exponenciais)", "Fleet with a queue (exponential times)"],
   "preset.grp": ["Desgaste com reparo imperfeito (GRP)", "Wear-out with imperfect repair (GRP)"],
